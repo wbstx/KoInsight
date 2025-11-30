@@ -13,6 +13,7 @@ import { kosyncRouter } from './kosync/kosync-router';
 import { openLibraryRouter } from './open-library/open-library-router';
 import { statsRouter } from './stats/stats-router';
 import { uploadRouter } from './upload/upload-router';
+import { calibreRouter } from './calibre/calibre-router';
 
 async function setupServer() {
   const app = express();
@@ -32,6 +33,7 @@ async function setupServer() {
   app.use('/api/books', booksRouter);
   app.use('/api/stats', statsRouter);
   app.use('/api/upload', uploadRouter);
+  app.use('/api/calibre', calibreRouter);
   app.use('/api/open-library', openLibraryRouter);
   app.use('/api/ai', openAiRouter);
 

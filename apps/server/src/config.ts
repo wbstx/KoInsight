@@ -10,7 +10,7 @@ const UPLOAD_DB_FILENAME = 'statistics.sqlite3';
 
 export const appConfig = {
   hostname: process.env.HOSTNAME || '127.0.0.1',
-  port: Number(process.env.PORT ?? 3000),
+  port: Number(process.env.PORT ?? 3005),
   env: process.env.NODE_ENV,
 
   coversPath: path.resolve(DATA_PATH, 'covers'),

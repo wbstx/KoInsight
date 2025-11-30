@@ -25,6 +25,7 @@ import { UploadForm } from './upload-form';
 
 import style from './navbar.module.css';
 import { WebDavSyncButton } from '../upload/web-dav-sync-button';
+import { DebugCalibreButton } from '../debug/debug-button';
 
 export function Navbar({ onNavigate }: { onNavigate?: () => void }): JSX.Element {
   const { pathname } = useLocation();
@@ -99,6 +100,7 @@ export function Navbar({ onNavigate }: { onNavigate?: () => void }): JSX.Element
               <IconMoon stroke={1.5} color="violet" />
             )}
           </ActionIcon>
+          <DebugCalibreButton />
         </Flex>
       </div>
       <DownloadPluginModal opened={downloadOpened} onClose={closeDownload} />

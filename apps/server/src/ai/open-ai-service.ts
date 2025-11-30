@@ -17,21 +17,21 @@ const BookInsights = z.object({
 });
 
 export async function getBookInsights(bookTitle: string, bookAuthor: string) {
-  const completion = await openAIClient?.beta.chat.completions.parse({
-    model: 'gpt-4o',
-    messages: [
+  const response = await openAIClient?.responses.parse({
+    model: "gpt-4o",
+    input: [
       {
-        role: 'system',
+        role: "system",
         content:
-          'You are an expert librarian. You know everything about every book. Respond with details about the book given the title and author',
+          "You are an expert librarian. Respond with details about the book given the title and author.",
       },
       {
-        role: 'user',
-        content: `What can you tell me about the book ${bookTitle} by ${bookAuthor}`,
+        role: "user",
+        content: `What can you tell me about the book "${bookTitle}" by ${bookAuthor}?`,
       },
     ],
-    response_format: zodResponseFormat(BookInsights, 'book_insights'),
+    schema: BookInsights, // 新 SDK 直接用 schema，不需要 zodResponseFormat
   });
 
-  return completion?.choices[0].message.parsed;
+  return response?.output; // 已自动经过 Zod 解析
 }

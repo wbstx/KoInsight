@@ -11,7 +11,16 @@ export default ({ mode }) => {
   return defineConfig({
     plugins: [react(), svgr()],
     css: { postcss: './postcss.config.cjs' },
-    server: { host: HOST, port: PORT },
+    server: { 
+      host: HOST, 
+      port: PORT,
+      proxy: {
+        '/api': {
+          target: 'http://127.0.0.1:3005',
+          changeOrigin: true,
+        }
+      },
+    },
     define: { '__APP_VERSION__': JSON.stringify(process.env.npm_package_version) },
     build: {
       target: 'esnext',
